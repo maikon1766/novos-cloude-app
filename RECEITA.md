@@ -1,6 +1,6 @@
 # 🧬 Receita para recriar: Virar App (PWA instalável)
 
-_Gerada sem IA, lendo 90 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
+_Gerada sem IA, lendo 94 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
 
 ## 1. O que é
 
@@ -105,7 +105,7 @@ js/99-app.js          ← o último: monta a tela com o que embarcou
 | 31 | `ferramentas/hub.html` | `js/98-hub.js` | tela | Ferramentas montadas — 🧩 Ferramentas montadas (22) | hub.webmanifest, favicon.ico, icon.svg, apple-touch-icon.png |
 | 32 | `GerarAPK.html` | `js/98-gerarapk.js` | tela | Gerador de APK — EAS Config — Gerador de Config EAS | — |
 | 33 | `hub.html` | `js/98-hub.js` | tela | novos Cloude — novos Cloude | hub.webmanifest, favicon.ico, icon.svg, apple-touch-icon.png |
-| 34 | `index.html` | `js/98-inicio.js` | tela | Virar App (PWA instalável) | manifest.webmanifest, icone-192.png |
+| 34 | `index.html` | `js/98-inicio.js` | tela | Virar App (PWA instalável) | manifest.json, favicon.ico, icon.svg, apple-touch-icon.png |
 | 35 | `Kit-Receitas-SK.html` | `js/98-kit-receitas-sk.js` | tela | 🧰 Kit de Receitas SK — 🧰 Kit de Receitas SK | — |
 | 36 | `Laboratorio-HTML (5).html` | `js/98-laboratorio-html-5.js` | tela | 🧪 Laboratório HTML — ♻️ Restaurador Universal v21/11-A | main.tsx |
 | 37 | `map 22 (3) (2).html` | `js/98-map-22-3-2.js` | tela | Iara 2.0 - Mapeador Profissional de Dependências — 🕸️ Iara 2.0 — Mapeador Profissional | — |
@@ -398,15 +398,15 @@ No app original ele tinha estas funções/partes: desligar, rol, loadZip, proces
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 33 — `js/98-hub.js` (era `hub.html`, 83 linhas)
+### Passo 33 — `js/98-hub.js` (era `hub.html`, 288 linhas)
 
 ```text
 Crie js/98-hub.js. Ele faz: novos Cloude — novos Cloude.
-No app original ele tinha estas funções/partes: desligar, rol, rec, esc, card, show.
+No app original ele tinha estas funções/partes: rec, esc, card, show.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 34 — `js/98-inicio.js` (era `index.html`, 149 linhas)
+### Passo 34 — `js/98-inicio.js` (era `index.html`, 164 linhas)
 
 ```text
 Crie js/98-inicio.js. Ele faz: Virar App (PWA instalável).

@@ -1,12 +1,22 @@
-// service-worker.js — gerado pelo Mini SK em 28/12/2026, 05:14:50
+// service-worker.js — gerado pelo Mini SK em 28/12/2026, 05:17:32
 // Não precisa mexer: ele guarda sozinho o que o app usa.
 const PREFIXO = 'sk-novos-cloude-';
-const CACHE = PREFIXO + 'my704o3m';
+const CACHE = PREFIXO + 'my7085c4';
 // Lista feita automaticamente (para funcionar sem internet logo após instalar)
 const GUARDAR = [
   "./",
   "./🧪 Testador de JS Modulado.html",
   "./AI-Studio-27-12-A _1_-limpo-limpo-UNICO.html",
+  "./android/app/build.gradle",
+  "./android/app/src/main/AndroidManifest.xml",
+  "./android/app/src/main/assets/__ponte.js",
+  "./android/app/src/main/java/app/minisk/shell/MainActivity.java",
+  "./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "./android/app/src/main/res/xml/rede.xml",
+  "./android/build.gradle",
+  "./android/gradle.properties",
+  "./android/settings.gradle",
+  "./apk.config.json",
   "./Cesta-de-Ideias-22-12-D.html",
   "./Comparador-de-Versoes.html",
   "./conversor imagem.html",
@@ -82,13 +92,16 @@ const GUARDAR = [
   "./index.html",
   "./Kit-Receitas-SK.html",
   "./Laboratorio-HTML (5).html",
+  "./manifest.json",
   "./map 22 (3) (2).html",
   "./Medidor de Imagem.html",
   "./Montador-de-Receita.html",
   "./Montador-SK.html",
+  "./PLANO.md",
   "./preparador.html",
   "./projeto_unificado.html",
   "./Pwa 1bu.html",
+  "./RECEITA.md",
   "./Testador-APIs (2).html",
   "./Testador-APIs.html",
   "./Validador Código e Api.html",

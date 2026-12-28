@@ -1,19 +1,19 @@
 # 📋 Plano do projeto: novos Cloude
 
-_Gerado em 28/12/2026, 05:15:27 — sem IA, lendo os arquivos._
+_Gerado em 28/12/2026, 05:17:41 — sem IA, lendo os arquivos._
 
 ## 📊 Visão geral
 | Item | Valor |
 |---|---|
-| Arquivos | 89 |
-| Linhas | 25.807 |
+| Arquivos | 94 |
+| Linhas | 27.022 |
 | Telas/páginas | 25 |
 | Rotas do backend | 2 |
 | Chamadas do app | 3 |
 | Tabelas do banco | 0 |
 | Variáveis de ambiente | 1 |
 
-**Linguagens:** Imagem (30), HTML (25), JavaScript (24), Imagem SVG (4), Outros (3), Ícone (2), Markdown (1)
+**Linguagens:** Imagem (30), HTML (25), JavaScript (24), Imagem SVG (4), Markdown (3), Outros (3), JSON (2), Ícone (2), YAML (1)
 
 ## 💡 O que fazer (em ordem)
 1. 🧹 Tirar a Replit de 11 arquivo(s) (🏗️ Preparar → Fazer tudo)
@@ -143,6 +143,9 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 
 ## 🌳 Árvore de arquivos
 ```
+├─ 📁 .github/
+│  └─ 📁 workflows/
+│     └─ apk.yml
 ├─ 📁 ferramentas/
 │  ├─ 📁 icons/
 │  │  ├─ apple-touch-icon.png
@@ -210,6 +213,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  └─ maskable.svg
 ├─ 🧪 Testador de JS Modulado.html
 ├─ AI-Studio-27-12-A _1_-limpo-limpo-UNICO.html
+├─ apk.config.json
 ├─ Cesta-de-Ideias-22-12-D.html
 ├─ Comparador-de-Versoes.html
 ├─ conversor imagem.html
@@ -223,13 +227,16 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 ├─ index.html
 ├─ Kit-Receitas-SK.html
 ├─ Laboratorio-HTML (5).html
+├─ manifest.json
 ├─ map 22 (3) (2).html
 ├─ Medidor de Imagem.html
 ├─ Montador-de-Receita.html
 ├─ Montador-SK.html
+├─ PLANO.md
 ├─ preparador.html
 ├─ projeto_unificado.html
 ├─ Pwa 1bu.html
+├─ RECEITA.md
 ├─ service-worker.js
 ├─ Testador-APIs (2).html
 ├─ Testador-APIs.html

@@ -6,169 +6,193 @@
       "path": "🧪 Testador de JS Modulado.html",
       "nome": "🧪 Testador de JS Modulado",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🔍"
     },
     {
       "path": "AI-Studio-27-12-A _1_-limpo-limpo-UNICO.html",
       "nome": "AI Studio PC",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🎯"
     },
     {
       "path": "Cesta-de-Ideias-22-12-D.html",
       "nome": "Cesta de Ideias",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🔍"
     },
     {
       "path": "Comparador-de-Versoes.html",
       "nome": "Comparador de Versões",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📱"
     },
     {
       "path": "conversor imagem.html",
       "nome": "Conversor de Imagem Econômico",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "💬"
     },
     {
       "path": "Dashboard.html",
       "nome": "Dashboard de Monitoramento - Projeto Jurídico",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📚"
     },
     {
       "path": "Debug Visual.html",
       "nome": "Analisador Automático + Debugger Visual",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🩺"
     },
     {
       "path": "Faxina-SK (1)_corrigido.html",
       "nome": "🧹 Faxina SK",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📑"
     },
     {
       "path": "ferramentas/hub.html",
       "nome": "Ferramentas montadas",
       "desc": "",
       "on": true,
-      "icone": "ferramentas/icons/icon-192.png"
+      "icone": "ferramentas/icons/icon.svg",
+      "emoji": "✍️"
     },
     {
       "path": "GerarAPK.html",
       "nome": "Gerador de APK — EAS Config",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "⚙️"
     },
     {
       "path": "index.html",
       "nome": "Virar App (PWA instalável)",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon.svg",
+      "emoji": "🛡️"
     },
     {
       "path": "Kit-Receitas-SK.html",
       "nome": "🧰 Kit de Receitas SK",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📞"
     },
     {
       "path": "Laboratorio-HTML (5).html",
       "nome": "🧪 Laboratório HTML",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🏛️"
     },
     {
       "path": "map 22 (3) (2).html",
       "nome": "Iara 2.0 - Mapeador Profissional de Dependências",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🖨️"
     },
     {
       "path": "Medidor de Imagem.html",
       "nome": "Medidor de Imagem",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🎨"
     },
     {
       "path": "Montador-de-Receita.html",
       "nome": "🧾 Montador de Receita",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🎯"
     },
     {
       "path": "Montador-SK.html",
       "nome": "Montador SK",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📖"
     },
     {
       "path": "preparador.html",
       "nome": "Preparar Prints para IA",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🤖"
     },
     {
       "path": "projeto_unificado.html",
       "nome": "SK Um por Um",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🧮"
     },
     {
       "path": "Pwa 1bu.html",
       "nome": "🔧 PWA Builder — Gerador de Instalação",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "📖"
     },
     {
       "path": "Testador-APIs (2).html",
       "nome": "Porteiro — Raio-X e Testador de APIs",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "🎤"
     },
     {
       "path": "Testador-APIs.html",
       "nome": "Porteiro — Testador de APIs",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "⚙️"
     },
     {
       "path": "Validador Código e Api.html",
       "nome": "Validador de Código + Testador de API",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "💻"
     },
     {
       "path": "Virar-App.html",
       "nome": "Virar App (PWA instalável)",
       "desc": "",
-      "on": false,
-      "icone": ""
+      "on": true,
+      "icone": "icons/icon-192.png",
+      "emoji": "💻"
     }
   ],
   "sub": "",

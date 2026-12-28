@@ -93,8 +93,20 @@
   ],
   "shortcuts": [
     {
-      "name": "Ferramentas montadas",
-      "url": "ferramentas/hub.html"
+      "name": "🧪 Testador de JS Modulado",
+      "url": "🧪 Testador de JS Modulado.html"
+    },
+    {
+      "name": "AI Studio PC",
+      "url": "AI-Studio-27-12-A _1_-limpo-limpo-UNICO.html"
+    },
+    {
+      "name": "Cesta de Ideias",
+      "url": "Cesta-de-Ideias-22-12-D.html"
+    },
+    {
+      "name": "Comparador de Versões",
+      "url": "Comparador-de-Versoes.html"
     }
   ]
 }
