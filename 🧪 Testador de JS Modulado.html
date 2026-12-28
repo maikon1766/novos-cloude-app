@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script id="sem-cache">if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){});</script>
+<style id="tela-firme">html{height:100%;overflow:hidden;overscroll-behavior:auto!important}body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}</style><script id="tela-firme-guarda">(function(){var K="tela-firme:desligada";function desligar(){var s=document.getElementById("tela-firme");if(s)s.remove();var n=document.createElement("style");n.textContent="html,body{overscroll-behavior:auto!important}";(document.head||document.documentElement).appendChild(n);}try{if(localStorage.getItem(K)==="1"){desligar();return;}}catch(e){}var y0=0,el=null,p0=0,falhas=0;function rol(n){for(;n&&n.nodeType===1;n=n.parentElement){var c=getComputedStyle(n);if(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2)return n;}return null;}addEventListener("touchstart",function(e){if(e.touches.length!==1){el=null;return;}y0=e.touches[0].clientY;el=rol(e.target);p0=el?el.scrollTop:0;},{passive:true,capture:true});addEventListener("touchend",function(e){if(!el)return;var dy=e.changedTouches[0].clientY-y0;if(Math.abs(dy)<60)return;var a=el,pp=p0,max=a.scrollHeight-a.clientHeight,podia=dy<0?pp<max-2:pp>2;if(!podia)return;setTimeout(function(){if(Math.abs(a.scrollTop-pp)<1){falhas++;if(falhas>=2){try{localStorage.setItem(K,"1")}catch(x){}desligar();}}else falhas=0;},300);},{passive:true,capture:true});})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>🧪 Testador de JS Modulado</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: sans-serif;
+  background: #0f0f0f;
+  color: #e0e0e0;
+  padding: 16px;
+  min-height: 100vh;
+}
+h1 {
+  font-size: 1.2rem;
+  color: #ff6b35;
+  margin-bottom: 4px;
+  text-align: center;
+}
+.sub {
+  text-align: center;
+  color: #888;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+.zona-drop {
+  border: 2px dashed #ff6b35;
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  background: #1a1a1a;
+}
+.zona-drop strong { color: #ff6b35; font-size: 1rem; }
+.zona-drop p { color: #888; font-size: 0.8rem; margin-top: 6px; }
+#inputArquivos { display: none; }
+
+#status {
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+.btn {
+  width: 100%;
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.btn:disabled { background: #444; cursor: not-allowed; }
+.btn-sec {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #ccc;
+}
+
+.secao {
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  display: none;
+}
+.secao.ativa { display: block; }
+.secao h2 {
+  font-size: 0.95rem;
+  color: #ff6b35;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #2a2a2a;
+  padding-bottom: 6px;
+}
+
+.item-js {
+  background: #252525;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.item-js .nome {
+  flex: 1;
+  font-size: 0.82rem;
+  color: #f7df1e;
+  word-break: break-all;
+}
+.item-js .kb {
+  font-size: 0.75rem;
+  color: #888;
+}
+.item-js .ordem {
+  background: #ff6b35;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: grab;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.badge-ok  { background: #2e7d32; color: #fff; }
+.badge-av  { background: #e65100; color: #fff; }
+.badge-err { background: #b71c1c; color: #fff; }
+
+pre {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.72rem;
+  color: #ccc;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.aviso {
+  background: #1a1200;
+  border: 1px solid #ff6b35;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.8rem;
+  color: #ffcc80;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.linha-conexao {
+  background: #1e1e1e;
+  border-left: 3px solid #4caf50;
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.78rem;
+}
+.linha-conexao.aviso-con {
+  border-left-color: #ff9800;
+}
+.linha-conexao .de   { color: #f7df1e; }
+.linha-conexao .para { color: #4caf50; }
+.linha-conexao .quebrado { color: #f44336; }
+</style>
+</head>
+<body>
+
+<h1>🧪 Testador de JS Modulado</h1>
+<p class="sub">Joga os arquivos JS — descobre se funcionam juntos e gera o index</p>
+
+<div class="zona-drop" onclick="document.getElementById('inputArquivos').click()">
+  <strong>📂 Toque para escolher os arquivos JS</strong>
+  <p>Selecione vários de uma vez — ou um ZIP com a pasta</p>
+</div>
+<input type="file" id="inputArquivos" multiple accept=".js,.ts,.jsx,.tsx,.zip">
+
+<div id="status">⏳ Aguardando arquivos...</div>
+
+<button class="btn" id="btnAnalisar" disabled>🔍 Analisar e Testar Conexões</button>
+<button class="btn btn-sec" id="btnGerarIndex" disabled>⚡ Gerar index.html pronto</button>
+<button class="btn btn-sec" id="btnLimpar">🗑️ Limpar</button>
+
+<!-- Lista de JS carregados -->
+<div class="secao" id="secaoLista">
+  <h2>📋 Arquivos JS carregados</h2>
+  <div id="listaJS"></div>
+</div>
+
+<!-- Resultado da análise -->
+<div class="secao" id="secaoAnalise">
+  <h2>🔗 Conexões entre arquivos</h2>
+  <div id="listaConexoes"></div>
+</div>
+
+<!-- Problemas encontrados -->
+<div class="secao" id="secaoProblemas">
+  <h2>⚠️ Problemas encontrados</h2>
+  <div id="listaProblemas"></div>
+</div>
+
+<!-- Index gerado -->
+<div class="secao" id="secaoIndex">
+  <h2>⚡ index.html gerado</h2>
+  <div class="aviso">
+    💡 Este index chama todos os JS na ordem certa.<br>
+    Salve como <strong>index.html</strong> na mesma pasta dos JS.<br>
+    Abra pelo Caça-Bug ou Termux — não funciona como arquivo local direto.
+  </div>
+  <pre id="codigoIndex"></pre>
+  <button class="btn" id="btnCopiarIndex">📋 Copiar index.html</button>
+  <button class="btn btn-sec" id="btnBaixarIndex">💾 Baixar index.html</button>
+</div>
+
+<script>
+// ================================================
+// Variáveis globais
+// ================================================
+let arquivosJS = [];
+
+// ================================================
+// Carrega JSZip para suporte a ZIP
+// ================================================
+(function() {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  s.onload  = () => { setStatus('✅ Pronto! Escolha os arquivos JS ou um ZIP.'); iniciar(); };
+  s.onerror = () => { setStatus('⚠️ Sem internet — ZIP não suportado. Selecione os .js direto.'); iniciar(); };
+  document.head.appendChild(s);
+})();
+
+function setStatus(msg) {
+  document.getElementById('status').textContent = msg;
+}
+function mostrar(id)  { document.getElementById(id).classList.add('ativa'); }
+function esconder(id) { document.getElementById(id).classList.remove('ativa'); }
+
+// ================================================
+// Eventos
+// ================================================
+function iniciar() {
+  document.getElementById('inputArquivos')
+    .addEventListener('change', async e => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      // Se for ZIP
+      if (files.length === 1 && files[0].name.endsWith('.zip')) {
+        await carregarZip(files[0]);
+      } else {
+        await carregarArquivos(files);
+      }
+    });
+
+  document.getElementById('btnAnalisar')
+    .addEventListener('click', () => analisar());
+
+  document.getElementById('btnGerarIndex')
+    .addEventListener('click', () => gerarIndex());
+
+  document.getElementById('btnLimpar')
+    .addEventListener('click', () => {
+      arquivosJS = [];
+      document.getElementById('inputArquivos').value = '';
+      ['secaoLista','secaoAnalise','secaoProblemas','secaoIndex']
+        .forEach(id => esconder(id));
+      document.getElementById('btnAnalisar').disabled  = true;
+      document.getElementById('btnGerarIndex').disabled = true;
+      setStatus('🗑️ Limpo. Escolha novos arquivos.');
+    });
+
+  document.getElementById('btnCopiarIndex')
+    .addEventListener('click', () => {
+      navigator.clipboard.writeText(
+        document.getElementById('codigoIndex').textContent
+      ).then(() => setStatus('📋 Copiado!'));
+    });
+
+  document.getElementById('btnBaixarIndex')
+    .addEventListener('click', () => {
+      const blob = new Blob(
+        [document.getElementById('codigoIndex').textContent],
+        { type: 'text/html' }
+      );
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    });
+}
+
+// ================================================
+// Carrega arquivos JS diretos
+// ================================================
+async function carregarArquivos(files) {
+  arquivosJS = [];
+  setStatus('⏳ Lendo arquivos...');
+  for (const f of files) {
+    if (!f.name.match(/\.(js|ts|jsx|tsx)$/)) continue;
+    const conteudo = await f.text();
+    arquivosJS.push({ nome: f.name, caminho: f.name, conteudo, tamanho: conteudo.length });
+  }
+  mostrarLista();
+}
+
+// ================================================
+// Carrega de ZIP
+// ================================================
+async function carregarZip(file) {
+  if (typeof JSZip === 'undefined') {
+    setStatus('❌ JSZip não carregou. Selecione os .js direto.');
+    return;
+  }
+  setStatus('⏳ Lendo ZIP...');
+  try {
+    const buf = await file.arrayBuffer();
+    const zip = await JSZip.loadAsync(buf);
+    arquivosJS = [];
+    const ps = [];
+    zip.forEach((caminho, entrada) => {
+      if (entrada.dir) return;
+      if (!caminho.match(/\.(js|ts|jsx|tsx)$/)) return;
+      const p = entrada.async('string').then(conteudo => {
+        arquivosJS.push({
+          nome: caminho.split('/').pop(),
+          caminho,
+          conteudo,
+          tamanho: conteudo.length
+        });
+      });
+      ps.push(p);
+    });
+    await Promise.all(ps);
+    mostrarLista();
+  } catch(e) {
+    setStatus('❌ Erro ao ler ZIP: ' + e.message);
+  }
+}
+
+// ================================================
+// Mostra lista de JS
+// ================================================
+function mostrarLista() {
+  if (!arquivosJS.length) {
+    setStatus('⚠️ Nenhum arquivo JS encontrado.');
+    return;
+  }
+  setStatus(`✅ ${arquivosJS.length} arquivo(s) JS carregado(s). Toque em 🔍 Analisar.`);
+  document.getElementById('btnAnalisar').disabled  = false;
+  document.getElementById('btnGerarIndex').disabled = false;
+
+  document.getElementById('listaJS').innerHTML =
+    arquivosJS.map((a, i) => `
+      <div class="item-js">
+        <span class="ordem">${i+1}</span>
+        <span class="nome">${a.nome}</span>
+        <span class="kb">${(a.tamanho/1024).toFixed(1)} KB</span>
+      </div>`).join('');
+
+  mostrar('secaoLista');
+}
+
+// ================================================
+// Analisa conexões
+// ================================================
+function analisar() {
+  setStatus('⏳ Analisando conexões...');
+  const conexoes  = [];
+  const problemas = [];
+  const nomesDisponiveis = arquivosJS.map(a => a.nome);
+
+  arquivosJS.forEach(arq => {
+    // Detecta imports
+    const imports = [...arq.conteudo.matchAll(
+      /import\s+.*?from\s+['"](.+?)['"]/g
+    )];
+    imports.forEach(m => {
+      const alvo = m[1].split('/').pop().replace(/['"]/g,'');
+      const alvoComExt = alvo.includes('.') ? alvo : alvo + '.js';
+      const encontrado = nomesDisponiveis.some(n =>
+        n === alvoComExt || n === alvo
+      );
+      conexoes.push({
+        de: arq.nome,
+        tipo: 'import',
+        para: m[1],
+        ok: encontrado
+      });
+      if (!encontrado && !m[1].startsWith('http') && !m[1].startsWith('.')) {
+        problemas.push({
+          arquivo: arq.nome,
+          msg: `Importa "${m[1]}" — não encontrado nos arquivos carregados`
+        });
+      }
+    });
+
+    // Detecta requires
+    const requires = [...arq.conteudo.matchAll(
+      /require\s*\(\s*['"](.+?)['"]\s*\)/g
+    )];
+    requires.forEach(m => {
+      const alvo = m[1].split('/').pop();
+      const alvoComExt = alvo.includes('.') ? alvo : alvo + '.js';
+      const encontrado = nomesDisponiveis.some(n =>
+        n === alvoComExt || n === alvo
+      );
+      conexoes.push({
+        de: arq.nome,
+        tipo: 'require()',
+        para: m[1],
+        ok: encontrado
+      });
+      if (!encontrado) {
+        problemas.push({
+          arquivo: arq.nome,
+          msg: `Usa require("${m[1]}") — isso NÃO funciona no navegador sem bundler`
+        });
+      }
+    });
+
+    // Detecta exports
+    const temExport = arq.conteudo.includes('export ') ||
+                      arq.conteudo.includes('module.exports');
+    if (!temExport && !arq.conteudo.includes('window.')) {
+      problemas.push({
+        arquivo: arq.nome,
+        msg: `Não exporta nada e não usa window. — pode ser isolado`
+      });
+    }
+
+    // Detecta uso de window (método clássico)
+    const windowUsos = [...arq.conteudo.matchAll(/window\.(\w+)\s*=/g)];
+    windowUsos.forEach(m => {
+      conexoes.push({
+        de: arq.nome,
+        tipo: 'window',
+        para: `window.${m[1]}`,
+        ok: true
+      });
+    });
+  });
+
+  // Mostra conexões
+  if (conexoes.length === 0) {
+    document.getElementById('listaConexoes').innerHTML =
+      '<div style="color:#888;font-size:0.85rem">Nenhuma conexão direta detectada entre os arquivos.<br>Podem ser módulos independentes ou usar window.</div>';
+  } else {
+    document.getElementById('listaConexoes').innerHTML =
+      conexoes.map(c => `
+        <div class="linha-conexao ${c.ok ? '' : 'aviso-con'}">
+          <span class="de">${c.de}</span>
+          <span style="color:#888"> —[${c.tipo}]→ </span>
+          <span class="${c.ok ? 'para' : 'quebrado'}">${c.para}</span>
+          ${!c.ok ? '<span style="color:#f44336"> ⚠️ não encontrado</span>' : ''}
+        </div>`).join('');
+  }
+  mostrar('secaoAnalise');
+
+  // Mostra problemas
+  if (problemas.length === 0) {
+    document.getElementById('listaProblemas').innerHTML =
+      '<div style="color:#4caf50;font-size:0.85rem">✅ Nenhum problema grave encontrado!</div>';
+  } else {
+    document.getElementById('listaProblemas').innerHTML =
+      problemas.map(p => `
+        <div style="background:#1a0a0a;border-left:3px solid #f44336;
+             padding:8px 10px;margin-bottom:6px;border-radius:0 6px 6px 0;font-size:0.8rem">
+          <span style="color:#f7df1e">${p.arquivo}</span><br>
+          <span style="color:#ffccbc">${p.msg}</span>
+        </div>`).join('');
+  }
+  mostrar('secaoProblemas');
+  setStatus('✅ Análise pronta! Veja as conexões e problemas abaixo.');
+}
+
+// ================================================
+// Gera index.html
+// ================================================
+function gerarIndex() {
+  // Tenta ordenar: primeiro os que não importam nada
+  // depois os que dependem de outros
+  const ordenados = ordenarPorDependencia(arquivosJS);
+
+  const scriptTags = ordenados.map(a =>
+    `  <script src="${a.nome}"><\/script>`
+  ).join('\n');
+
+  // Detecta se usa ES modules
+  const usaImport = arquivosJS.some(a =>
+    a.conteudo.includes('import ') && a.conteudo.includes('from ')
+  );
+  const tipoScript = usaImport ? ' type="module"' : '';
+
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto</title>
+  <!-- Cole aqui o link do seu CSS se tiver -->
+  <!-- <link rel="stylesheet" href="estilo.css"> -->
+</head>
+<body>
+
+  <!-- Cole aqui o HTML da interface se precisar -->
+  <div id="app"></div>
+
+  <!-- Scripts carregados na ordem detectada -->
+${ordenados.map(a =>
+  `  <script${tipoScript} src="${a.nome}"><\/script>`
+).join('\n')}
+
+</body>
+</html>`;
+
+  document.getElementById('codigoIndex').textContent = html;
+  mostrar('secaoIndex');
+  setStatus('⚡ index.html gerado! Copie ou baixe.');
+}
+
+// ================================================
+// Ordena arquivos por dependência
+// ================================================
+function ordenarPorDependencia(lista) {
+  // Arquivos que não importam nada vêm primeiro
+  const semDep = lista.filter(a =>
+    !a.conteudo.includes('import ') &&
+    !a.conteudo.includes('require(')
+  );
+  const comDep = lista.filter(a =>
+    a.conteudo.includes('import ') ||
+    a.conteudo.includes('require(')
+  );
+  return [...semDep, ...comDep];
+}
+</script>
+</body>
+</html>
